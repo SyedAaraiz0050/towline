@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+results/
+firmware/build/
+firmware/tests/golden/
+video/narration/
+video/cache/
+video/scenes/
+video/*.mp4
+video/render.log

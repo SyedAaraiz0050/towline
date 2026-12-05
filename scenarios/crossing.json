@@ -1,0 +1,13 @@
+{
+  "name": "crossing",
+  "description": "A fast ship passes through the whale's cone angle on a straight course; measures identity swaps.",
+  "duration_s": 120,
+  "vessel": {"speed_mps": 3.0, "heading_deg": 0.0, "turns": []},
+  "sources": [
+    {"name": "whale", "kind": "humpback", "bearing_deg": 270.0, "range_m": 3000.0,
+     "course_deg": 0.0, "speed_mps": 0.5, "snr_db": -8.0},
+    {"name": "ship", "kind": "ship", "bearing_deg": 300.0, "range_m": 1500.0,
+     "course_deg": 180.0, "speed_mps": 8.0, "snr_db": -3.0}
+  ],
+  "randomize": {"bearing_deg": 5.0, "range_frac": 0.1}
+}

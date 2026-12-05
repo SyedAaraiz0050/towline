@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+          pip install -r requirements.txt
+
+      - name: Python unit tests
+        run: python -m pytest
+
+      - name: Generated C header matches towline/config.py
+        run: python -m towline.codegen --check
+
+      - name: No heap allocation in the firmware core
+        run: |
+          if grep -nE '\b(malloc|calloc|realloc|free)[[:space:]]*\(' firmware/core/src/*.c; then exit 1; fi
+
+      - name: Host build and C unit tests
+        run: make -C firmware host test
+
+      - name: Golden vectors (C core vs Python reference)
+        run: |
+          python -m towline.golden make
+          python -m towline.golden check --exe firmware/build/towline_host
+
+      - name: Cortex-M4F build within the SAM E54 memory budget
+        run: make -C firmware target
+
+      - name: Firmware under QEMU matches the host build
+        run: python -m towline.qemu check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            firmware/build/towline.elf
+            firmware/build/towline.map
+            firmware/build/size.txt

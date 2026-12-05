@@ -1,0 +1,14 @@
+{
+  "name": "demo_turn",
+  "description": "45 deg starboard turn resolves the port whale's mirror bearing; a louder ship sits further aft on the same side.",
+  "duration_s": 150,
+  "vessel": {"speed_mps": 3.0, "heading_deg": 0.0,
+             "turns": [{"start_s": 60.0, "delta_deg": 45.0, "rate_dps": 3.0}]},
+  "sources": [
+    {"name": "whale", "kind": "humpback", "bearing_deg": 320.0, "range_m": 3000.0,
+     "course_deg": 270.0, "speed_mps": 1.0, "snr_db": -8.0},
+    {"name": "ship", "kind": "ship", "bearing_deg": 260.0, "range_m": 4000.0,
+     "course_deg": 0.0, "speed_mps": 5.0, "snr_db": -3.0}
+  ],
+  "randomize": {"bearing_deg": 5.0, "range_frac": 0.1}
+}

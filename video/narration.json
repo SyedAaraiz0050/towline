@@ -1,0 +1,24 @@
+{
+  "voice": "Male 1",
+  "fps": 25,
+  "lines": [
+    {"id": "L01", "scene": "title", "text": "This is Towline: a passive sonar processor that finds a calling whale with a towed line of sixteen hydrophones, written as firmware for an Arm Cortex M4 microcontroller."},
+    {"id": "L02", "scene": "problem", "text": "A survey vessel tows the array a hundred metres behind it. Somewhere to port, a humpback whale is singing, and a louder ship is passing on the same side."},
+    {"id": "L03", "scene": "problem", "text": "A single hydrophone can hear the whale, but it cannot tell where the sound is coming from. For that, we need an array."},
+    {"id": "L04", "scene": "array", "text": "A sound wave reaches each hydrophone at a slightly different time, depending on the direction it comes from. The hydrophones are half a metre apart, half a wavelength at fifteen hundred hertz."},
+    {"id": "L05", "scene": "beam", "text": "Every sixty-four milliseconds, the firmware converts all sixteen channels into frequencies, then steers ninety-one beams from bow to stern and adds the signals together."},
+    {"id": "L06", "scene": "beam", "text": "Where the delays line up, the signals add up and the beam power peaks. That peak is the direction of the sound."},
+    {"id": "L07", "scene": "btr", "text": "Stack those beams over time and you get a bearing-time display. The ship is the steady trace. The whale only appears while it is calling."},
+    {"id": "L08", "scene": "btr", "text": "A Kalman filter turns detections into tracks and coasts through the silences between calls. The shape of each beam's spectrum tells tonal song apart from broadband engine noise."},
+    {"id": "L09", "scene": "mirror", "text": "There is a catch. A straight line of hydrophones is symmetric, so a whale forty degrees to port sounds exactly like one forty degrees to starboard."},
+    {"id": "L10", "scene": "mirror", "text": "So every contact has two possible bearings. Watch what happens when the vessel turns: the real bearing stays put, while its mirror image swings away by twice the turn."},
+    {"id": "L11", "scene": "turn", "text": "Here is the firmware's own output through the turn. Both candidates for each contact are shown in grey."},
+    {"id": "L12", "scene": "turn", "text": "About seven seconds after the turn begins, both contacts are resolved to port, and the false bearings disappear."},
+    {"id": "L13", "scene": "firmware", "text": "The firmware is portable C, with no heap and no recursion. It runs on an emulated Cortex M4 and sends its results over a serial link, framed and checksummed."},
+    {"id": "L14", "scene": "firmware", "text": "It fits in thirteen kilobytes of code and ninety-five kilobytes of RAM. The emulator counts about four point six million instructions per frame."},
+    {"id": "L15", "scene": "verify", "text": "Every frame is checked against an independent Python reference. Beam power agrees to within a thousandth of a decibel, and every track decision is identical."},
+    {"id": "L16", "scene": "results", "text": "On ten random seeds that were never used for tuning, the side was correct every time, the whale's median bearing error was a third of a degree, and noise alone never produced a false track."},
+    {"id": "L17", "scene": "results", "text": "It has limits. Below about minus twelve decibels per hydrophone the whale fades out, and a louder ship passing close by can mask it. All of these results come from simulation."},
+    {"id": "L18", "scene": "close", "text": "The code, the design documents and every test are on GitHub."}
+  ]
+}

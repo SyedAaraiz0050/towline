@@ -1,0 +1,11 @@
+{
+  "name": "noise_only",
+  "description": "Ambient noise only: measures false detections and false tracks.",
+  "duration_s": 120,
+  "vessel": {
+    "speed_mps": 3.0,
+    "heading_deg": 0.0,
+    "turns": []
+  },
+  "sources": []
+}
