@@ -2,7 +2,7 @@
 
 **Passive towed-array sonar firmware: a 16-hydrophone line array finds a calling whale, tracks it through the gaps between calls, and works out which side of the vessel it is on. Written in C for a Cortex-M4F, run in an emulator, and checked frame by frame against an independent Python reference.**
 
-▶ **[Watch the 3-minute narrated explainer](https://github.com/SyedAaraiz0050/towline/releases/latest)** (release asset `towline_explainer.mp4`)
+▶ **[Watch the 3-minute narrated explainer](https://syedaaraiz.com/demos/towline-demo.mp4)** (plays in the browser; the 720p file is also in [`docs/media/towline-demo.mp4`](docs/media/towline-demo.mp4), and the full 1080p version is on the [latest release](https://github.com/SyedAaraiz0050/towline/releases/latest))
 
 ![Bearing-time record, true bearing after left/right resolution, and plan view for held-out seed 200](docs/media/demo_seed200.png)
 
