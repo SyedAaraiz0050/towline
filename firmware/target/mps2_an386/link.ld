@@ -1,6 +1,6 @@
 /* QEMU mps2-an386 (Cortex-M4F), constrained to a SAM E54-class budget:
  * 1 MB code, 256 KB RAM. The real board has more memory; these limits make the
- * link fail if the firmware would not fit the target part (MD files/06 section 1). */
+ * link fail if the firmware would not fit the target part (docs/design/06 section 1). */
 ENTRY(Reset_Handler)
 
 MEMORY

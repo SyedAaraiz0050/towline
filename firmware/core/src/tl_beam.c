@@ -1,5 +1,5 @@
 /* Window, paired real FFTs, in-band spectra and conventional beamforming.
- * Definition and normalisation: MD files/04-signal-processing-design.md section 3. */
+ * Definition and normalisation: docs/design/04-signal-processing-design.md section 3. */
 #include <math.h>
 
 #include "tl_internal.h"

@@ -1,4 +1,4 @@
-/* Platform layer (MD files/06 section 4). Everything hardware- or host-specific is behind
+/* Platform layer (docs/design/06 section 4). Everything hardware- or host-specific is behind
  * these calls; the core never touches registers or files. */
 #ifndef PLATFORM_H
 #define PLATFORM_H

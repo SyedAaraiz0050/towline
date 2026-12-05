@@ -3,7 +3,7 @@
     B(theta, k) = sum_n a_n X_n[k] exp(+j 2 pi f_k n d cos(theta) / c)
     P(theta)    = sum_k |B(theta, k)|^2 / (K * sum w^2 * sum a^2)
 
-See ``MD files/04-signal-processing-design.md`` section 3. Computed in float64 with the
+See ``docs/design/04-signal-processing-design.md`` section 3. Computed in float64 with the
 exact exponential so it can act as the oracle for the float32 C core.
 """
 from __future__ import annotations

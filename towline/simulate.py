@@ -1,6 +1,6 @@
 """Scenario + seed -> 16-channel int16 recording and per-frame ground truth.
 
-Model and assumptions: ``MD files/04-signal-processing-design.md`` section 2.
+Model and assumptions: ``docs/design/04-signal-processing-design.md`` section 2.
 """
 from __future__ import annotations
 

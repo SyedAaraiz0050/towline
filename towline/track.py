@@ -1,6 +1,6 @@
 """Constant-velocity Kalman tracker in cone angle, with M-of-N track management.
 
-The order of operations is part of the specification (``MD files/05-tracking-and-ambiguity.md``
+The order of operations is part of the specification (``docs/design/05-tracking-and-ambiguity.md``
 section 1) because the C core must make identical decisions.
 """
 from __future__ import annotations

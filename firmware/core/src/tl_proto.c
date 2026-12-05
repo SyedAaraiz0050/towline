@@ -1,4 +1,4 @@
-/* Telemetry: CRC-16/CCITT-FALSE, COBS framing and message encoders (MD files/07). */
+/* Telemetry: CRC-16/CCITT-FALSE, COBS framing and message encoders (docs/design/07). */
 #include <math.h>
 
 #include "tl_internal.h"

@@ -1,7 +1,7 @@
 """Dry end: rebuild beams, detections and tracks from the firmware's telemetry, then resolve sides.
 
 This is the path a real topside computer would take: it never sees the raw samples, only the
-quantised messages from the wet end (MD files/03).
+quantised messages from the wet end (docs/design/03).
 """
 from __future__ import annotations
 

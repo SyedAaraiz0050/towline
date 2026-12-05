@@ -2,7 +2,7 @@
 
 A track's two candidate true bearings are psi + theta (starboard) and psi - theta (port).
 During a turn the real one stays nearly constant and the mirror swings by about twice the
-heading change. Rule and thresholds: ``MD files/05-tracking-and-ambiguity.md`` section 2.
+heading change. Rule and thresholds: ``docs/design/05-tracking-and-ambiguity.md`` section 2.
 Processing is causal: the decision at frame f uses only frames <= f.
 
 Track stitching: a wet-end track often breaks during a turn, because the source's cone

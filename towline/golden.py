@@ -1,4 +1,4 @@
-"""Golden-vector equivalence between the Python reference and the C core (MD files/08 section 1).
+"""Golden-vector equivalence between the Python reference and the C core (docs/design/08 section 1).
 
     python -m towline.golden make                      write firmware/tests/golden/<case>/
     python -m towline.golden check --exe PATH          run the C host runner on each case and compare

@@ -1,4 +1,4 @@
-"""Unit tests for the Python reference chain (MD files/08 section 1, Python unit layer)."""
+"""Unit tests for the Python reference chain (docs/design/08 section 1, Python unit layer)."""
 import hashlib
 
 import numpy as np

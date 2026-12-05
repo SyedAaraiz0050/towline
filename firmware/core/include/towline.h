@@ -1,7 +1,7 @@
 /* Towline core: passive towed-array beamformer, detector, tracker and telemetry encoder.
  *
  * Portable C99. No heap, no recursion, no I/O, no hardware access. All state lives in a
- * caller-allocated tl_engine_t. Design: MD files/06-firmware-design.md.
+ * caller-allocated tl_engine_t. Design: docs/design/06-firmware-design.md.
  */
 #ifndef TOWLINE_H
 #define TOWLINE_H
@@ -105,7 +105,7 @@ tl_status_t tl_push_block(tl_engine_t *e, const int16_t *block);
 /* Results of the most recent frame. */
 const tl_frame_t *tl_frame(const tl_engine_t *e);
 
-/* Telemetry for the most recent frame: COBS-framed messages (MD files/07). Returns bytes written. */
+/* Telemetry for the most recent frame: COBS-framed messages (docs/design/07). Returns bytes written. */
 size_t tl_encode(tl_engine_t *e, uint8_t *out, size_t cap);
 
 /* Lower-level pieces, exposed for unit tests. */

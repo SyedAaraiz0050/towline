@@ -1,4 +1,4 @@
-/* C unit tests for core primitives (MD files/08 section 1, C unit layer). */
+/* C unit tests for core primitives (docs/design/08 section 1, C unit layer). */
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

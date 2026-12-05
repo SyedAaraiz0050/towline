@@ -1,4 +1,4 @@
-/* Noise floor, peak picking, parabolic refinement and spectral flatness (MD files/04 sections 4-5). */
+/* Noise floor, peak picking, parabolic refinement and spectral flatness (docs/design/04 sections 4-5). */
 #include <math.h>
 
 #include "tl_internal.h"

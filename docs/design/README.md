@@ -16,7 +16,7 @@ The project is an independent simulation. Its parameters are derived from first 
 | 06 | [Firmware design](06-firmware-design.md) | C library, memory and compute budgets, QEMU target, platform layer |
 | 07 | [Telemetry protocol](07-telemetry-protocol.md) | Wire format, framing, CRC, bandwidth budget |
 | 08 | [Verification and evaluation](08-verification-and-evaluation.md) | Test layers, golden vectors, metrics, scenario suite, CI |
-| 09 | [Delivery plan](09-delivery-plan.md) | Phases, schedule, risks, cut list, demo script |
+| 09 | [Risks and claims](09-risks-and-claims.md) | What could go wrong, how it was handled, and what the results do and do not claim |
 
 ## Status
 
@@ -38,7 +38,7 @@ The project is an independent simulation. Its parameters are derived from first 
 
 ## Decision log
 
-Changes made after measurement, with the evidence. Tuning used seeds 0–4 only; reported results use seeds 100–109.
+Changes made after measurement, with the evidence. Tuning used seeds 0–4 only. The first held-out run used seeds 100–109; final results use fresh seeds 200–209.
 
 | Date | Change | Evidence |
 |---|---|---|

@@ -1,4 +1,4 @@
-"""Held-out evaluation (MD files/08 sections 2-4): scenario suite and SNR sweep on seeds 100-109.
+"""Held-out evaluation (docs/design/08 sections 2-4): scenario suite and SNR sweep on seeds 100-109.
 
     python -m towline.experiments [--seeds 100-109] [--workers 6] [--out results/eval]
 

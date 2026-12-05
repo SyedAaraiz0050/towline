@@ -1,4 +1,4 @@
-"""Metrics against ground truth (definitions: ``MD files/08-verification-and-evaluation.md`` section 3)."""
+"""Metrics against ground truth (definitions: ``docs/design/08-verification-and-evaluation.md`` section 3)."""
 from __future__ import annotations
 
 import numpy as np

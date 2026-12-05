@@ -49,7 +49,7 @@ The Python reference implements the wet-end chain as well. It is the executable 
 
 ```
 eSonar Inc./                    repository root (published as "towline")
-├── MD files/                   these design documents
+├── docs/design/                these design documents
 ├── README.md                   results-first summary
 ├── requirements.txt            numpy, scipy, matplotlib, pytest, imageio-ffmpeg
 ├── scenarios/                  demo_turn, straight_course, noise_only, crossing (JSON)

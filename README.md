@@ -8,7 +8,7 @@
 
 *Held-out seed 200 (simulated). Left: beam power over time in cone angle, with the whale (orange, tonal) and the ship (blue, broadband) tracks. Middle: each contact has two candidate true bearings (grey) until the vessel's 45° turn at 60 s exposes the mirror image; both are then resolved to port. Right: plan view.*
 
-All results here come from simulation. Design documents, including the requirements, the architecture and a decision log of every change made after measurement, are in [`MD files/`](MD%20files/README.md).
+All results here come from simulation. Design documents, including the requirements, the architecture and a decision log of every change made after measurement, are in [`docs/design/`](docs/design/README.md).
 
 ## What it does
 
@@ -112,7 +112,7 @@ python -m towline.experiments --seeds 200-209                        # full eval
 ## Repository layout
 
 ```
-MD files/        design documents: scope, requirements, architecture, DSP, tracking, firmware, protocol, verification
+docs/design/     design documents: scope, requirements, architecture, DSP, tracking, firmware, protocol, verification
 towline/         Python: simulator, reference chain, topside, telemetry, evaluation, figures, explainer video
 firmware/core/   C99 core (towline.h, tl_*.c) and the generated tl_params.h
 firmware/host/   PC runner and C unit tests

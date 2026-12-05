@@ -1,4 +1,4 @@
-"""Topside telemetry decoder (MD files/07): COBS framing, CRC-16/CCITT-FALSE, message codecs."""
+"""Topside telemetry decoder (docs/design/07): COBS framing, CRC-16/CCITT-FALSE, message codecs."""
 from __future__ import annotations
 
 import struct

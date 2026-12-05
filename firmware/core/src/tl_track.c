@@ -1,5 +1,5 @@
 /* Constant-velocity Kalman tracker in cone angle with M-of-N track management.
- * The order of operations mirrors towline/track.py exactly (MD files/05 section 1). */
+ * The order of operations mirrors towline/track.py exactly (docs/design/05 section 1). */
 #include <math.h>
 
 #include "tl_internal.h"
@@ -38,7 +38,7 @@ static int pair_before(const pair_t *a, const pair_t *b)
     return a->det < b->det;
 }
 
-/* A confirmed tonal track rejects clearly broadband detections and vice versa (MD files/05). */
+/* A confirmed tonal track rejects clearly broadband detections and vice versa (docs/design/05). */
 static int class_ok(const tl_track_t *t, const tl_detection_t *d)
 {
     if (!TL_TRK_CLASS_GATE || t->status != (uint8_t)TL_CONFIRMED) {

@@ -2,7 +2,7 @@
 
 The firmware header ``firmware/core/include/tl_params.h`` is generated from these
 values by ``towline.codegen`` so the C core cannot drift from the reference.
-Derivations are in ``MD files/04-signal-processing-design.md``.
+Derivations are in ``docs/design/04-signal-processing-design.md``.
 """
 from __future__ import annotations
 
