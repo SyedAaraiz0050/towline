@@ -69,8 +69,8 @@
     {
       "id": "L09",
       "scene": "mirror",
-      "text": "There is a catch. A straight line of hydrophones is symmetric, so a whale forty degrees to port sounds exactly like one forty degrees to starboard.",
-      "duration_s": 9.6,
+      "text": "There is a catch. A straight line of hydrophones is symmetric, so a whale forty degrees to port sounds exactly like a whale forty degrees to starboard.",
+      "duration_s": 9.92,
       "scene_offset_s": 0.8,
       "start_s": 93.3
     },
@@ -133,8 +133,8 @@
     {
       "id": "L17",
       "scene": "results",
-      "text": "It has limits. Below about minus twelve decibels per hydrophone the whale fades out, and a louder ship passing close by can mask it. All of these results come from simulation.",
-      "duration_s": 12.8,
+      "text": "It has limits. When the whale is quieter than about minus twelve decibels at each hydrophone, it fades out, and a louder ship passing close by can mask it. All of these results come from simulation.",
+      "duration_s": 13.12,
       "scene_offset_s": 13.5,
       "start_s": 182.18
     },
