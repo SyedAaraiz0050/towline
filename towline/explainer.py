@@ -649,19 +649,56 @@ def render(only: list[str] | None = None, workers: int = 6) -> Path:
     with ProcessPoolExecutor(workers) as ex:
         for out in ex.map(render_scene, jobs):
             print("rendered", out, flush=True)
-    listing = SCENES / "concat.txt"
-    listing.write_text("".join(f"file '{(SCENES / (s['scene'] + '.mp4')).as_posix()}'\n" for s in sch["scenes"]),
-                       encoding="utf-8")
+    return join(sch)
+
+
+def join(sch: dict) -> Path:
+    """Concatenate the scene clips. Names are relative to the list file, so paths containing quotes are safe."""
+    (SCENES / "concat.txt").write_text("".join(f"file '{s['scene']}.mp4'\n" for s in sch["scenes"]), encoding="utf-8")
     final = VID / "towline_explainer_silent.mp4"
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", str(listing), "-c", "copy", str(final)], check=True)
+                    "-i", "concat.txt", "-c", "copy", str(final)], check=True, cwd=SCENES)
     print("joined ->", final)
     return final
+
+
+CAPTION_STYLE = ("FontName=DejaVu Sans,FontSize=10.5,PrimaryColour=&H00EBDED6,BorderStyle=1,Outline=0,Shadow=0,"
+                 "Alignment=2,MarginV=8")
+
+
+def mux(voice_render: Path) -> list[Path]:
+    """Final assembly: animation scaled to 88 % above a caption band, captions from towline_explainer.srt
+    (timed by Resolve's transcription, text corrected against the script), narration audio taken from the
+    Resolve render and normalised to -16 LUFS. Writes a 1080p master and a smaller copy for email."""
+    import matplotlib as mpl
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    master, email = VID / "towline_explainer_1080p.mp4", VID / "towline_explainer_email.mp4"
+    with tempfile.TemporaryDirectory() as tmp:          # libass filter paths cannot contain quotes
+        tmp = Path(tmp)
+        (tmp / "fonts").mkdir()
+        (tmp / "subs.srt").write_bytes((VID / "towline_explainer.srt").read_bytes())
+        font = Path(mpl.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"
+        (tmp / "fonts" / font.name).write_bytes(font.read_bytes())
+        graph = (f"[0:v]scale=1690:950:flags=lanczos,pad=1920:1080:115:0:color=0x0b1220,"
+                 f"subtitles=subs.srt:fontsdir=fonts:force_style='{CAPTION_STYLE}'[v];"
+                 f"[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
+        subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-i", str(VID / "towline_explainer_silent.mp4"),
+                        "-i", str(voice_render), "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+                        "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(master)], check=True, cwd=tmp)
+    subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-i", str(master), "-c:v", "libx264", "-crf", "21",
+                    "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                    str(email)], check=True)
+    return [master, email]
 
 
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "prepare":
         prepare()
+    elif argv and argv[0] == "mux":
+        print(mux(Path(argv[1])))
+    elif argv and argv[0] == "join":
+        join(json.loads((VID / "schedule.json").read_text(encoding="utf-8")))
     elif argv and argv[0] == "render":
         render(argv[1:] or None)
     else:

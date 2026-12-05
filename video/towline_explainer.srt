@@ -1,0 +1,247 @@
+1
+00:00:00,920 --> 00:00:04,240
+This is Towline: a passive
+sonar processor
+
+2
+00:00:04,240 --> 00:00:07,080
+that finds a calling whale with
+a towed line of 16
+
+3
+00:00:07,120 --> 00:00:12,440
+hydrophones, written as firmware for an
+Arm Cortex-M4 microcontroller.
+
+4
+00:00:14,400 --> 00:00:17,160
+A survey vessel tows the array
+100 metres behind
+
+5
+00:00:17,160 --> 00:00:21,160
+it. Somewhere to port, a humpback
+whale is singing,
+
+6
+00:00:21,760 --> 00:00:24,360
+and a louder ship is passing
+on the same side.
+
+7
+00:00:25,160 --> 00:00:27,920
+A single hydrophone can hear
+the whale, but
+
+8
+00:00:27,920 --> 00:00:30,080
+it cannot tell where the sound
+is coming from.
+
+9
+00:00:31,080 --> 00:00:32,440
+For that, we need an array.
+
+10
+00:00:34,400 --> 00:00:37,120
+A sound wave reaches each hydrophone
+at a slightly
+
+11
+00:00:37,120 --> 00:00:40,440
+different time, depending on the
+direction it comes from.
+
+12
+00:00:41,360 --> 00:00:46,320
+The hydrophones are half a metre apart,
+half a wavelength at 1500 Hz.
+
+13
+00:00:48,560 --> 00:00:54,080
+Every 64 milliseconds, the firmware converts
+all 16 channels into frequencies,
+
+14
+00:00:54,720 --> 00:00:59,160
+then steers 91 beams from bow to stern
+and adds the signals together.
+
+15
+00:01:00,000 --> 00:01:04,880
+Where the delays line up, the signals add
+up, and the beam power peaks.
+
+16
+00:01:05,920 --> 00:01:07,920
+That peak is the direction of the sound.
+
+17
+00:01:09,920 --> 00:01:13,520
+Stack those beams over time and you
+get a bearing-time display.
+
+18
+00:01:14,280 --> 00:01:15,960
+The ship is the steady trace.
+
+19
+00:01:16,560 --> 00:01:18,560
+The whale only appears while
+it is calling.
+
+20
+00:01:19,600 --> 00:01:22,280
+A Kalman filter turns detections
+into tracks
+
+21
+00:01:22,280 --> 00:01:25,480
+and coasts through the silences
+between calls.
+
+22
+00:01:26,400 --> 00:01:28,600
+The shape of each beam's spectrum tells
+
+23
+00:01:28,600 --> 00:01:31,440
+tonal song apart from broadband
+engine noise.
+
+24
+00:01:33,440 --> 00:01:35,760
+There is a catch. A straight line of
+
+25
+00:01:35,760 --> 00:01:39,800
+hydrophones is symmetric, so a
+whale 40 degrees to port
+
+26
+00:01:40,160 --> 00:01:42,680
+sounds exactly like a whale 40 degrees to
+
+27
+00:01:42,680 --> 00:01:46,680
+starboard. So every contact has
+two possible bearings.
+
+28
+00:01:47,360 --> 00:01:51,320
+Watch what happens when the vessel turns.
+The real bearing stays put,
+
+29
+00:01:51,760 --> 00:01:54,680
+while its mirror image swings
+away by twice the turn.
+
+30
+00:01:56,720 --> 00:01:59,560
+Here is the firmware's own output
+through the turn.
+
+31
+00:02:00,440 --> 00:02:03,240
+Both candidates for each contact
+are shown in grey.
+
+32
+00:02:04,040 --> 00:02:06,480
+About seven seconds after
+the turn begins,
+
+33
+00:02:06,960 --> 00:02:09,960
+both contacts are resolved
+to port, and the false
+
+34
+00:02:09,960 --> 00:02:11,080
+bearings disappear.
+
+35
+00:02:13,080 --> 00:02:17,080
+The firmware is portable C, with
+no heap and no recursion.
+
+36
+00:02:17,680 --> 00:02:21,280
+It runs on an emulated Cortex-M4
+and sends its
+
+37
+00:02:21,280 --> 00:02:24,480
+results over a serial link,
+framed and checksummed.
+
+38
+00:02:25,400 --> 00:02:30,320
+It fits in 13 kilobytes of code
+and 95 kilobytes of RAM.
+
+39
+00:02:31,600 --> 00:02:36,000
+The emulator counts about 4.6 million
+instructions per frame.
+
+40
+00:02:38,080 --> 00:02:41,360
+Every frame is checked against an
+independent Python reference.
+
+41
+00:02:42,320 --> 00:02:44,600
+Beam power agrees to within
+a thousandth of a
+
+42
+00:02:44,600 --> 00:02:47,640
+decibel, and every track decision
+is identical.
+
+43
+00:02:49,600 --> 00:02:51,760
+On ten random seeds that were never used
+
+44
+00:02:51,760 --> 00:02:54,680
+for tuning, the side was
+correct every time,
+
+45
+00:02:55,160 --> 00:02:57,960
+the whale's median bearing error
+was a third of a
+
+46
+00:02:57,960 --> 00:03:01,480
+degree, and noise alone never
+produced a false track.
+
+47
+00:03:02,320 --> 00:03:05,040
+It has limits. When the
+whale is quieter
+
+48
+00:03:05,040 --> 00:03:07,760
+than about −12 decibels
+at each hydrophone,
+
+49
+00:03:08,200 --> 00:03:11,600
+it fades out, and a louder ship
+passing close by can
+
+50
+00:03:11,600 --> 00:03:15,240
+mask it. All of these results
+come from simulation.
+
+51
+00:03:16,920 --> 00:03:20,200
+The code, the design documents and
+every test are on GitHub.
+
